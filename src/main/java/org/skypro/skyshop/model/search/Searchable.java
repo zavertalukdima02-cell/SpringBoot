@@ -19,3 +19,4 @@ public interface Searchable {
         return getStringRepresentation().toLowerCase().contains(query.toLowerCase());
     }
 }
+

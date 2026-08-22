@@ -23,3 +23,4 @@ public class SearchService {
                 .collect(Collectors.toList());
     }
 }
+
