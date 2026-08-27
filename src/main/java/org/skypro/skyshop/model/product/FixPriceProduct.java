@@ -1,10 +1,10 @@
-package org.skypro.skyshop.product;
+package org.skypro.skyshop.model.product;
 
-import org.skypro.skyshop.model.Product;
+import java.util.UUID;
 
 public class FixPriceProduct extends Product {
 
-    private static final int FIXED_PRICE = 5000;
+    private static final int FIX_PRICE = 100;
 
     public FixPriceProduct(String name) {
         super(name);
@@ -12,7 +12,7 @@ public class FixPriceProduct extends Product {
 
     @Override
     public int getPrice() {
-        return FIXED_PRICE;
+        return FIX_PRICE;
     }
 
     @Override
@@ -20,13 +20,14 @@ public class FixPriceProduct extends Product {
         return true;
     }
 
+
     @Override
-    public String getContactType() {
-        return "";
+    public UUID getId() {
+        return super.getId();
     }
 
     @Override
     public String toString() {
-        return getName() + ": фиксированная цена " + FIXED_PRICE;
+        return getName() + ": Фиксированная цена " + FIX_PRICE;
     }
 }

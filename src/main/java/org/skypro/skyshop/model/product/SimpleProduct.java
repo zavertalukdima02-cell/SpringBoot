@@ -1,15 +1,15 @@
-package org.skypro.skyshop.product;
+package org.skypro.skyshop.model.product;
 
-import org.skypro.skyshop.model.Product;
+import java.util.UUID;
 
 public class SimpleProduct extends Product {
 
-    private final int price;
+    private int price;
 
     public SimpleProduct(String name, int price) {
         super(name);
         if (price <= 0) {
-            throw new IllegalArgumentException("Цена должна быть положительной");
+            throw new IllegalArgumentException("Цена должна быть больше 0");
         }
         this.price = price;
     }
@@ -24,13 +24,9 @@ public class SimpleProduct extends Product {
         return false;
     }
 
-    @Override
-    public String getContactType() {
-        return "";
-    }
 
     @Override
-    public String toString() {
-        return getName() + ": " + price;
+    public UUID getId() {
+        return super.getId();
     }
 }
