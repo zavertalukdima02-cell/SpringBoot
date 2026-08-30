@@ -4,10 +4,10 @@ import java.util.UUID;
 public interface Searchable {
     UUID getId();
     String getSearchTerm();
-    String getType();
-    String getObjectName();
+    String getContentType();
+    String getName();
 
     default String getStringRepresentation() {
-        return getObjectName() + " - " + getType();
+        return getName() + " - " + getContentType();
     }
 }

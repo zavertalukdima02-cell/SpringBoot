@@ -13,7 +13,7 @@ public class SearchResult {
     }
 
     public static SearchResult fromSearchable(Searchable searchable) {
-        return new SearchResult(searchable.getId().toString(), searchable.getObjectName(), searchable.getType());
+        return new SearchResult(searchable.getId().toString(), searchable.getName(), searchable.getContentType());
     }
 
     public String getId() {

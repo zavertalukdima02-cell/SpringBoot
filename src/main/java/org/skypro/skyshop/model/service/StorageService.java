@@ -1,12 +1,10 @@
 package org.skypro.skyshop.model.service;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.article.Article;
+import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -44,4 +42,9 @@ public class StorageService {
     public Collection<Article> getAllArticles() {
         return articles.values();
     }
+    public Collection<Searchable> getAllProductsAndArticles() {
+        Collection<Searchable> all = new ArrayList<>();
+        all. addAll(products.values());
+        all. addAll(articles.values());
+        return all;}
 }

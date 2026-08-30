@@ -35,12 +35,12 @@ public class Article implements Searchable {
 
     @Override
     @JsonIgnore
-    public String getType() {
+    public String getContentType() {
         return "ARTICLE";
     }
 
     @Override
-    public String getObjectName() {
+    public String getName() {
         return title;
     }
 

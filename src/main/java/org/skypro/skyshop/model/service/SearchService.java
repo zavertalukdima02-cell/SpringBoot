@@ -17,8 +17,8 @@ public class SearchService {
     }
 
     public Collection<SearchResult> search(String pattern) {
-        return storageService.getAllProducts().stream()
-                .filter(product -> product.getSearchTerm().toLowerCase().contains(pattern.toLowerCase()))
+        return storageService.getAllProductsAndArticles().stream()
+                .filter(searchable -> searchable.getSearchTerm().toLowerCase().contains(pattern.toLowerCase()))
                 .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }
