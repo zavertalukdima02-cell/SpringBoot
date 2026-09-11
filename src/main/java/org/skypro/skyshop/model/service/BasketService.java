@@ -1,5 +1,6 @@
 package org.skypro.skyshop.model.service;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.basket.BasketItem;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.basket.UserBasket;
@@ -23,7 +24,7 @@ public class BasketService {
 
     public void addProduct(UUID id) {
         Product product = storageService.getProductById(id)
-                .orElseThrow(IllegalArgumentException::new);
+                .orElseThrow(() -> new NoSuchProductException("Product with ID " + id + " not found."));;
 
         productBasket.addProduct(id);
     }
@@ -32,7 +33,7 @@ public class BasketService {
         List<BasketItem> items = productBasket.getProducts().entrySet().stream()
                 .map(entry -> {
                     Product product = storageService.getProductById(entry.getKey())
-                            .orElseThrow(IllegalArgumentException::new);
+                            .orElseThrow(() -> new NoSuchProductException("Product with ID " + entry.getKey() + " not found."));
                     return new BasketItem(product, entry.getValue());
                 })
                 .collect(Collectors.toList());
