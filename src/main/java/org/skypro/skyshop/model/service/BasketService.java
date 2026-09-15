@@ -30,14 +30,9 @@ public class BasketService {
     }
 
     public UserBasket getUserBasket() {
-        List<BasketItem> items = productBasket.getProducts().entrySet().stream()
-                .map(entry -> {
-                    Product product = storageService.getProductById(entry.getKey())
-                            .orElseThrow(() -> new NoSuchProductException("Product with ID " + entry.getKey() + " not found."));
-                    return new BasketItem(product, entry.getValue());
-                })
-                .collect(Collectors.toList());
+        return null;
+    }
 
-        return new UserBasket(items);
+    public void addProductToBasket(UUID validId) {
     }
 }
